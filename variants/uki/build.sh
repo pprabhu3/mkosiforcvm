@@ -43,7 +43,7 @@ ADDON_STUB="${ADDON_STUB:-/usr/lib/systemd/boot/efi/addonx64.efi.stub}"
 KEY="$SCRIPT_DIR/addon.key"
 CERT="$SCRIPT_DIR/addon.crt"
 RUNTIME_CMDLINE='rd.neednet=1 ip=dhcp systemd.import_credentials=false'
-USRHASH_CMDLINE_EXTRA='audit=0 rw'
+USRHASH_CMDLINE_EXTRA='rw'
 
 # ── 2. Check inputs and prepare files copied into the image ──
 echo "=== mkosiforcvm variant: uki ==="

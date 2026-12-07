@@ -76,8 +76,7 @@ addon.cer  DER certificate for trust enrollment
 3. **ukify** builds two addons:
    - `10-runtime.addon.efi` contains the initrd and
      `rd.neednet=1 ip=dhcp systemd.import_credentials=false`.
-   - `20-usrhash.addon.efi` contains
-     `usrhash=<hash> audit=0 rw`.
+   - `20-usrhash.addon.efi` contains `usrhash=<hash> rw`.
 
    Both addons are placed in `grubx64.EFI.extra.d/` next to the Fedora UKI on
    the ESP. The UKI filename comes from the Fedora shim path; it is not GRUB.
@@ -111,6 +110,7 @@ addon.cer  DER certificate for trust enrollment
 | `addon/mkosi.conf` | Temporary root used to build the runtime initrd |
 | `addon/mkosi.extra/etc/dracut.conf.d/cvm-uki.conf` | Dracut modules, drivers, and KBS files |
 | `addon/mkosi.extra/.../systemd-repart.service.d/kbs-key.conf` | Fetches the KBS key before root creation |
+| `addon/mkosi.extra/.../tmpfiles.d/cvm-kbs-key.conf` | Creates `/run/cryptsetup-keys.d` and the key file with the right modes |
 | `addon/mkosi.extra/.../systemd-cryptsetup@.service.d/kbs-network.conf` | Orders later KBS unlocks after networking |
 | `build.sh` | Builds the disk, initrd, addons, and qcow2 |
 | `genkey.sh` | Generates the development addon signing key |
